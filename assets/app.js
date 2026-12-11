@@ -6,6 +6,7 @@
     sel.addEventListener('change', () => {
       localStorage.setItem('theme', sel.value);
       document.documentElement.dataset.theme = sel.value;
+      if (document.querySelector('.mermaid-block')) location.reload(); // diagrams pick the theme at render time
     });
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

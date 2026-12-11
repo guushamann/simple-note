@@ -23,6 +23,7 @@ Files have a small YAML frontmatter (`title`, `created`, `updated`, `tags`); fil
 ## Features
 
 - WYSIWYG note editor (TipTap, same as Jotty) with autosave, tables, task lists, code, images (paste/drop/upload)
+- Mermaid diagrams: write a ```mermaid block (flowchart, sequence, gantt, pie, ...); rendered on the note page, live preview in the editor
 - Checklists with progress, sub-tasks, drag & drop reordering
 - `[[wikilinks]]` (by title or id, `[[Target|label]]`), unresolved links offer to create the note, backlinks on each note
 - Categories, tags, full-text search, themes (auto/light/dark/nord/dracula/solarized), installable PWA

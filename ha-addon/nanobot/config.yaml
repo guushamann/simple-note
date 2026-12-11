@@ -1,5 +1,5 @@
 name: Nanobot
-version: "0.5.2"
+version: "0.5.3"
 slug: nanobot
 description: Nanobot personal AI agent (Gemini + Telegram) with access to Simple Note over MCP
 url: https://github.com/HKUDS/nanobot

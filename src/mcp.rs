@@ -22,8 +22,9 @@ pub fn handle(store: &Store, req: Value) -> Option<Value> {
             "protocolVersion": req.pointer("/params/protocolVersion").and_then(Value::as_str).unwrap_or("2025-06-18"),
             "capabilities": { "tools": { "listChanged": false } },
             "serverInfo": { "name": "simple-note", "version": env!("CARGO_PKG_VERSION") },
-            "instructions": "Notes and checklists stored as Markdown. Notes support GFM, [[wikilinks]] and images. \
-To add images: pass base64 bytes in `images` and reference them in the content as ![alt](image:0), or call upload_image and use the returned URL."
+            "instructions": "Notes and checklists stored as Markdown. Notes support GFM, [[wikilinks]], images and Mermaid diagrams. \
+DIAGRAMS: when the user asks for a chart, graph, diagram, flow, timeline, schedule, org chart, mind map, ER diagram or similar, write it as a Mermaid diagram in a fenced code block (```mermaid ... ```), which the app renders visually. Do not use ASCII art or images for diagrams. \
+IMAGES: pass base64 bytes in `images` and reference them in the content as ![alt](image:0), or call upload_image and use the returned URL."
         })),
         "ping" => Ok(json!({})),
         "tools/list" => Ok(json!({ "tools": tools() })),
@@ -51,10 +52,10 @@ fn tools() -> Vec<Value> {
         tool("list_notes", "List notes (id, title, category, tags, updated).", json!({ "category": s("Only this category") }), &[]),
         tool("read_note", "Read a note's Markdown. With include_images the referenced images are returned too.",
             json!({ "id": id, "include_images": { "type": "boolean" } }), &["id"]),
-        tool("create_note", "Create a note. Content is Markdown; supports [[wikilinks]] to other notes and images.",
-            json!({ "title": s("Note title"), "content": s("Markdown body"), "category": s("Optional category (folder)"),
+        tool("create_note", "Create a note. Content is Markdown; supports [[wikilinks]] to other notes, images and Mermaid diagrams. MERMAID DIAGRAMS: for any chart/graph/diagram/flowchart/sequence/gantt/pie/mindmap/ER/timeline request, put a Mermaid diagram in the content as a fenced block (```mermaid\nflowchart TD\n  A[Start] --> B[End]\n```); the app renders it as a real diagram. Do not draw ASCII art. Quote labels with special characters: A[\"Label (x)\"]. Bar/line charts: use xychart-beta; shares: pie.",
+            json!({ "title": s("Note title"), "content": s("Markdown body (may contain ```mermaid blocks for diagrams)"), "category": s("Optional category (folder)"),
                     "tags": { "type": "array", "items": { "type": "string" } }, "images": images_schema() }), &["title", "content"]),
-        tool("update_note", "Replace (content) or extend (append) a note, and/or change title and tags.",
+        tool("update_note", "Replace (content) or extend (append) a note, and/or change title and tags. Markdown supports Mermaid diagrams: for charts/graphs/diagrams append a fenced ```mermaid block (rendered visually; no ASCII art).",
             json!({ "id": id, "title": s("New title"), "content": s("Replace the whole body"), "append": s("Text appended to the body"),
                     "tags": { "type": "array", "items": { "type": "string" } }, "images": images_schema() }), &["id"]),
         tool("delete_note", "Delete a note permanently.", json!({ "id": id }), &["id"]),

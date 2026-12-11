@@ -177,6 +177,10 @@ pub fn note_view(d: &Doc, rendered: &str, backlinks: &[Doc]) -> Markup {
                 span.muted { "Updated " (date(&d.updated)) }
             }
             div.prose { (PreEscaped(rendered)) }
+            @if rendered.contains("language-mermaid") {
+                script src="/assets/mermaid.min.js" {}
+                script src="/assets/diagrams.js" {}
+            }
             @if !backlinks.is_empty() {
                 section.backlinks {
                     h2 { "Linked from" }
@@ -198,7 +202,10 @@ pub fn note_edit(d: &Doc) -> Markup {
             a.btn href=(d.url()) { "Done" }
         }
         div #editor {}
+        section #diagram-preview.diagram-preview hidden { h2 { "Diagram preview" } }
         script #note-data type="application/json" { (PreEscaped(data)) }
+        script src="/assets/mermaid.min.js" {}
+        script src="/assets/diagrams.js" {}
         script src="/assets/editor.js" {}
         script src="/assets/edit.js" {}
     }

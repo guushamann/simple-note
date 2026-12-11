@@ -84,8 +84,8 @@ pub fn router(app: App) -> Router {
         .route("/images/{name}", get(image_get))
         .route("/mcp", post(mcp_post).get(|| async { StatusCode::METHOD_NOT_ALLOWED }))
         .route("/assets/{*path}", get(asset))
-        .route("/manifest.json", get(|| async { serve_asset("manifest.json") }))
-        .route("/sw.js", get(|| async { serve_asset("sw.js") }))
+        .route("/manifest.json", get(|h: HeaderMap| async move { serve_asset("manifest.json", &h) }))
+        .route("/sw.js", get(|h: HeaderMap| async move { serve_asset("sw.js", &h) }))
         .layer(DefaultBodyLimit::max(25 << 20))
         .layer(middleware::from_fn_with_state(app.clone(), guard))
         .layer(middleware::from_fn(security_headers))
@@ -345,18 +345,26 @@ async fn image_get(State(app): State<App>, Path(name): Path<String>) -> Res<Resp
     Ok(([(header::CONTENT_TYPE, mime), (header::CACHE_CONTROL, "private, max-age=31536000, immutable")], bytes).into_response())
 }
 
-fn serve_asset(path: &str) -> Response {
+fn serve_asset(path: &str, req_headers: &HeaderMap) -> Response {
     match Assets::get(path) {
         Some(f) => {
+            let etag = format!("\"{}\"", f.metadata.sha256_hash().iter().take(8).map(|b| format!("{b:02x}")).collect::<String>());
+            if req_headers.get(header::IF_NONE_MATCH).and_then(|v| v.to_str().ok()) == Some(etag.as_str()) {
+                return (StatusCode::NOT_MODIFIED, [(header::ETAG, etag)]).into_response();
+            }
             let mime = mime_guess::from_path(path).first_or_octet_stream();
-            ([(header::CONTENT_TYPE, mime.to_string()), (header::CACHE_CONTROL, "no-cache".to_string())], f.data.into_owned()).into_response()
+            (
+                [(header::CONTENT_TYPE, mime.to_string()), (header::CACHE_CONTROL, "no-cache".to_string()), (header::ETAG, etag)],
+                f.data.into_owned(),
+            )
+                .into_response()
         }
         None => StatusCode::NOT_FOUND.into_response(),
     }
 }
 
-async fn asset(Path(p): Path<String>) -> Response {
-    serve_asset(&p)
+async fn asset(Path(p): Path<String>, headers: HeaderMap) -> Response {
+    serve_asset(&p, &headers)
 }
 
 async fn mcp_post(State(app): State<App>, body: Bytes) -> Response {

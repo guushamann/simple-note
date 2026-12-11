@@ -194,3 +194,11 @@ input.titleinput[type=text] { border-color: transparent; background: transparent
 input.titleinput[type=text]:hover { border-color: var(--border); }
 ul.docs a { color: var(--fg); }
 ul.docs a:hover { color: var(--accent); text-decoration: none; }
+
+/* diagrams */
+.mermaid-block { margin: 1rem 0; text-align: center; overflow-x: auto; }
+.mermaid-block svg { max-width: 100%; height: auto; }
+.mermaid-error { text-align: left; border: 1px solid var(--danger); border-radius: 8px; padding: .6rem .9rem; }
+.mermaid-msg { color: var(--danger); font-weight: 600; }
+.diagram-preview { margin-top: 1.5rem; border-top: 1px solid var(--border); }
+.diagram-preview[hidden] { display: none; }

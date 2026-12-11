@@ -5,7 +5,11 @@
   const status = document.getElementById('status');
   let dirty = false, timer = null, ed = null;
 
+  const panel = document.getElementById('diagram-preview');
+  const updatePreview = () => window.SNDiagrams && SNDiagrams.preview(ed.getMarkdown(), panel);
+
   const schedule = () => {
+    updatePreview();
     dirty = true;
     status.textContent = 'Unsaved…';
     clearTimeout(timer);
@@ -41,6 +45,7 @@
       return (await r.json()).url;
     },
   });
+  updatePreview();
   title.addEventListener('input', schedule);
   tags.addEventListener('input', schedule);
   document.addEventListener('keydown', e => {

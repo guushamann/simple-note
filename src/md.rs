@@ -158,6 +158,13 @@ mod tests {
     }
 
     #[test]
+    fn mermaid_fence_survives() {
+        let h = render("```mermaid\nflowchart TD\n  A-->B\n```", &|_| None);
+        assert!(h.contains("language-mermaid"), "{h}");
+        assert!(h.contains("A--&gt;B"));
+    }
+
+    #[test]
     fn slugs() {
         assert_eq!(slugify("Hello, World!"), "hello-world");
         assert_eq!(slugify("  "), "untitled");

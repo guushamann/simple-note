@@ -26,6 +26,10 @@ const BUTTONS = [
     if (url === '') e.chain().focus().unsetLink().run();
     else e.chain().focus().extendMarkRange('link').setLink({ href: url }).run();
   }, 'link'],
+  ['◇', 'Mermaid diagram', e => e.chain().focus().insertContent({
+    type: 'codeBlock', attrs: { language: 'mermaid' },
+    content: [{ type: 'text', text: 'flowchart TD\n  A[Start] --> B{Choice}\n  B -->|yes| C[Done]\n  B -->|no| A' }],
+  }).run(), null],
   ['▦', 'Table', e => e.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(), null],
 ];
 
