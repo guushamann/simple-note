@@ -47,3 +47,17 @@ Example (Claude Code): `claude mcp add --transport http notes http://localhost:3
 
     cargo test
     ./build-editor.sh     # only when editor/src changes (needs Node)
+
+## Home Assistant add-ons (`ha-addon/`)
+
+Two *local* add-ons for Home Assistant OS on a Raspberry Pi (aarch64), kept separate from Home Assistant itself:
+
+- `ha-addon/simple_note`: runs this app (web UI on port 3010, MCP at `/mcp`). Notes live in the add-on's config folder.
+- `ha-addon/nanobot`: [nanobot](https://github.com/HKUDS/nanobot) (pinned to 0.5.x) with Gemini + Telegram, wired to the notes MCP server over Home Assistant's internal network, plus a `notes-image` skill so the bot can put images in notes.
+
+Deploy (secrets are placeholders in the repo, fill them in only on the device):
+
+    cargo zigbuild --release --target aarch64-unknown-linux-musl    # needs zig + cargo-zigbuild
+    cp target/aarch64-unknown-linux-musl/release/simple-note ha-addon/simple_note/
+    # replace __PASSWORD__ / __API_TOKEN__ / __GEMINI_KEY__ / __NOTES_TOKEN__ in the copies of config.yaml
+    # copy each add-on folder to /addons/<name> on the Pi, then Add-on store -> reload -> Install

@@ -1,0 +1,25 @@
+name: Simple Note
+version: "0.1.0"
+slug: simple_note
+description: Notes and checklists stored as Markdown files, with a built-in MCP server
+url: https://github.com/guushamann/simple-note
+arch:
+  - aarch64
+startup: application
+boot: auto
+init: false
+ports:
+  3000/tcp: 3010
+ports_description:
+  3000/tcp: Web UI and MCP endpoint (/mcp)
+map:
+  - addon_config:rw
+watchdog: "http://[HOST]:[PORT:3000]/login"
+options:
+  username: guus
+  password: "__PASSWORD__"
+  api_token: "__API_TOKEN__"
+schema:
+  username: str
+  password: password
+  api_token: password
