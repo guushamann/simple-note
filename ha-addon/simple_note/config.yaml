@@ -1,5 +1,5 @@
 name: Simple Note
-version: "0.1.1"
+version: "0.1.2"
 slug: simple_note
 description: Notes and checklists stored as Markdown files, with a built-in MCP server
 url: https://github.com/guushamann/simple-note

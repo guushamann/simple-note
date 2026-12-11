@@ -7,6 +7,7 @@
   let seq = 0;
   const init = () => mermaid.initialize({
     startOnLoad: false, securityLevel: 'strict', theme: isDark() ? 'dark' : 'default', fontFamily: 'inherit',
+    themeVariables: { xyChart: { plotColorPalette: '#db4c3f,#4f8ef7,#3fb27f,#f5a623,#9b59b6,#17a2b8' } },
   });
 
   async function renderInto(el, src) {
