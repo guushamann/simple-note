@@ -20,6 +20,7 @@ jq -n \
   --arg tuser "$(opt telegram_user_id)" \
   --arg murl "$(opt notes_mcp_url)" \
   --arg mtoken "$(opt notes_mcp_token)" \
+  --arg webpw "$(opt webui_password)" \
   --argjson extra_cidrs "${EXTRA_SSRF_CIDRS:-[]}" '
   {}
   * (if $gkey != "" then {
@@ -33,6 +34,10 @@ jq -n \
   * (if $ttoken != "" then {
       channels: { telegram: ({ enabled: true, token: $ttoken }
         * (if $tuser != "" then { allowFrom: [$tuser] } else {} end)) }
+    } else {} end)
+  * (if $webpw != "" then {
+      channels: { websocket: { enabled: true, host: "0.0.0.0", port: 8765,
+                               tokenIssueSecret: $webpw, websocketRequiresToken: true } }
     } else {} end)
   * (if $murl != "" then {
       tools: {

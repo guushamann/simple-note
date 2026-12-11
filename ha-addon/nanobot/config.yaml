@@ -1,5 +1,5 @@
 name: Nanobot
-version: "0.5.3"
+version: "0.5.4"
 slug: nanobot
 description: Nanobot personal AI agent (Gemini + Telegram) with access to Simple Note over MCP
 url: https://github.com/HKUDS/nanobot
@@ -9,6 +9,10 @@ arch:
 startup: application
 boot: auto
 init: false
+ports:
+  8765/tcp: 8765
+ports_description:
+  8765/tcp: Nanobot web interface (LAN only, password protected)
 map:
   - addon_config:rw
 options:
@@ -19,6 +23,7 @@ options:
   telegram_user_id: ""
   notes_mcp_url: "http://local-simple-note:3000/mcp"
   notes_mcp_token: "__NOTES_TOKEN__"
+  webui_password: "__WEBUI_PASSWORD__"
 schema:
   gemini_api_key: password
   gemini_model: str
@@ -27,3 +32,4 @@ schema:
   telegram_user_id: str?
   notes_mcp_url: str?
   notes_mcp_token: password?
+  webui_password: password?
