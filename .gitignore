@@ -1,0 +1,4 @@
+/target
+/data
+.env
+editor/node_modules
